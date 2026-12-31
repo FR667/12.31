@@ -1,876 +1,820 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-TW">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>2027跨年直播遙控器</title>
-    <!-- Google Fonts: DotGothic16 (像素繁中/日文點陣感) & Silkscreen (像素英文數字) & Noto Sans TC 備援 -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Noto+Sans+TC:wght@500;700;900&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>2027跨年直播遙控器</title>
 
-    <style>
-        :root {
-            --bg-lavender: #CFCBE3;
-            --casing-purple: #453478;
-            --casing-dark: #2B1F52;
-            --border-ink: #1C1433;
-            --led-green: #4DF86A;
-            --screen-top: #0D0A1E;
-            --screen-bottom: #1B143D;
-        }
+  <!-- iOS Safari PWA 全螢幕與主畫面設定 -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="2027跨年" />
+  <meta name="theme-color" content="#CFCBE3" />
 
-        * {
-            box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent;
-            user-select: none;
-        }
+  <!-- 專屬像素電視 Logo Icon & Apple Touch Icon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%23453478'/%3E%3Crect x='18' y='26' width='144' height='118' rx='10' fill='%23111022' stroke='%23000' stroke-width='6'/%3E%3Crect x='26' y='34' width='128' height='102' fill='%23161433'/%3E%3Ccircle cx='58' cy='68' r='5' fill='%23ff4da6'/%3E%3Ccircle cx='46' cy='58' r='3' fill='%23ffd93d'/%3E%3Ccircle cx='70' cy='58' r='3' fill='%234deeea'/%3E%3Ccircle cx='122' cy='64' r='5' fill='%23ffd93d'/%3E%3Ccircle cx='110' cy='52' r='3' fill='%23ff6b6b'/%3E%3Ccircle cx='134' cy='54' r='3' fill='%235dff8d'/%3E%3Ctext x='90' y='112' text-anchor='middle' font-family='monospace' font-weight='bold' font-size='34' fill='%23ffffff'%3E2027%3C/text%3E%3Crect x='50' y='152' width='22' height='10' rx='2' fill='%23ef4444'/%3E%3Crect x='79' y='152' width='22' height='10' rx='2' fill='%23d946ef'/%3E%3Crect x='108' y='152' width='22' height='10' rx='2' fill='%23f97316'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%23453478'/%3E%3Crect x='18' y='26' width='144' height='118' rx='10' fill='%23111022' stroke='%23000' stroke-width='6'/%3E%3Crect x='26' y='34' width='128' height='102' fill='%23161433'/%3E%3Ccircle cx='58' cy='68' r='5' fill='%23ff4da6'/%3E%3Ccircle cx='46' cy='58' r='3' fill='%23ffd93d'/%3E%3Ccircle cx='70' cy='58' r='3' fill='%234deeea'/%3E%3Ccircle cx='122' cy='64' r='5' fill='%23ffd93d'/%3E%3Ccircle cx='110' cy='52' r='3' fill='%23ff6b6b'/%3E%3Ccircle cx='134' cy='54' r='3' fill='%235dff8d'/%3E%3Ctext x='90' y='112' text-anchor='middle' font-family='monospace' font-weight='bold' font-size='34' fill='%23ffffff'%3E2027%3C/text%3E%3Crect x='50' y='152' width='22' height='10' rx='2' fill='%23ef4444'/%3E%3Crect x='79' y='152' width='22' height='10' rx='2' fill='%23d946ef'/%3E%3Crect x='108' y='152' width='22' height='10' rx='2' fill='%23f97316'/%3E%3C/svg%3E" />
 
-        body {
-            background-color: var(--bg-lavender);
-            color: var(--border-ink);
-            font-family: 'DotGothic16', 'Noto Sans TC', sans-serif;
-            min-height: 100vh;
-            margin: 0;
-            padding: 16px 12px 36px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: flex-start;
-        }
+  <!-- Web App Manifest (內嵌) -->
+  <link rel="manifest" href='data:application/manifest+json,{"name":"2027跨年直播遙控器","short_name":"2027跨年","start_url":".","display":"standalone","background_color":"#CFCBE3","theme_color":"#453478"}' />
 
-        .font-pixel-en {
-            font-family: 'Silkscreen', 'DotGothic16', monospace;
-        }
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
 
-        /* 復古像素機身外殼 */
-        .retro-chassis {
-            background-color: var(--casing-purple);
-            border: 4px solid var(--border-ink);
-            box-shadow:
-                inset 0 4px 0 rgba(255, 255, 255, 0.16),
-                inset 0 -6px 0 var(--casing-dark),
-                0 6px 0 var(--border-ink),
-                0 12px 24px rgba(28, 20, 51, 0.22);
-            border-radius: 10px;
-            position: relative;
-        }
+  <style>
+    :root {
+      --bg-page: #cfcbe3;
+      --case-main: #453478;
+      --case-light: #5c4996;
+      --case-dark: #2c2052;
+      --screen-bg: #110f24;
+      --led-green: #5dff8d;
+      --border-black: #120d1f;
+    }
 
-        /* 電視螢幕外框凹陷 */
-        .tv-bezel {
-            background-color: #141026;
-            border: 4px solid var(--border-ink);
-            box-shadow:
-                inset 0 4px 0 rgba(0, 0, 0, 0.65),
-                0 2px 0 rgba(255, 255, 255, 0.12);
-            border-radius: 6px;
-            overflow: hidden;
-            position: relative;
-        }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
 
-        /* CRT 掃描線 */
-        .crt-scanlines {
-            background: repeating-linear-gradient(
-                0deg,
-                rgba(0, 0, 0, 0.14) 0px,
-                rgba(0, 0, 0, 0.14) 2px,
-                transparent 2px,
-                transparent 4px
-            );
-            pointer-events: none;
-        }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      font-family: 'DotGothic16', monospace;
+      color: #1c1633;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+    }
 
-        /* CRT 雜訊轉台閃爍 */
-        @keyframes staticFlash {
-            0% { opacity: 0.9; filter: contrast(200%) brightness(140%); }
-            50% { opacity: 0.6; }
-            100% { opacity: 0; }
-        }
-        .static-overlay.active {
-            animation: staticFlash 0.22s steps(4) forwards;
-        }
+    .app-container {
+      width: 100%;
+      max-width: 420px;
+      padding: max(16px, env(safe-area-inset-top)) 14px max(24px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
 
-        /* CRT 關機效果 */
-        .tv-screen-inner {
-            transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s ease, filter 0.2s ease;
-        }
-        .tv-off .tv-screen-inner {
-            transform: scaleY(0.015) scaleX(0.75);
-            opacity: 0;
-            filter: brightness(3);
-        }
-        .tv-off .crt-off-bg {
-            opacity: 1;
-        }
+    /* 標題區 */
+    .header-area {
+      padding: 2px 4px;
+    }
+    .title {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin: 0 0 6px 0;
+      color: #1b1433;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      background: #453478;
+      border: 2px solid #000;
+      border-radius: 5px;
+      box-shadow: 2px 2px 0 #000;
+      font-size: 14px;
+      color: #5dff8d;
+      font-family: 'Silkscreen', monospace;
+    }
+    .subtitle {
+      font-size: 13px;
+      margin: 0;
+      color: #362e54;
+      line-height: 1.4;
+    }
 
-        /* 紅燈指示燈 */
-        .led-dot {
-            width: 12px;
-            height: 12px;
-            background-color: #5C1A24;
-            border: 2px solid var(--border-ink);
-            border-radius: 2px;
-            transition: background-color 0.08s, box-shadow 0.08s;
-        }
-        .led-dot.on {
-            background-color: #FF2E43;
-            box-shadow: 0 0 10px #FF2E43, inset 0 1px 0 rgba(255,255,255,0.6);
-        }
+    /* 復古像素機身外殼 */
+    .pixel-box {
+      background: var(--case-main);
+      border: 4px solid var(--border-black);
+      border-radius: 8px;
+      box-shadow:
+        inset 3px 3px 0 var(--case-light),
+        inset -3px -3px 0 var(--case-dark),
+        0 6px 0 rgba(18, 13, 31, 0.35);
+      padding: 12px;
+      position: relative;
+    }
 
-        /* 3D 像素按鈕 */
-        .pixel-btn {
-            position: relative;
-            border: 3px solid var(--border-ink);
-            border-radius: 6px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: transform 0.06s ease, box-shadow 0.06s ease, filter 0.1s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            outline: none;
-            box-shadow:
-                inset 0 3px 0 rgba(255, 255, 255, 0.48),
-                inset 3px 0 0 rgba(255, 255, 255, 0.25),
-                inset 0 -4px 0 rgba(0, 0, 0, 0.28),
-                0 4px 0 var(--border-ink);
-        }
-        .pixel-btn::before {
-            content: '';
-            position: absolute;
-            top: 4px;
-            left: 5px;
-            width: 8px;
-            height: 4px;
-            background: rgba(255, 255, 255, 0.65);
-            border-radius: 1px;
-            pointer-events: none;
-        }
-        .pixel-btn:hover {
-            filter: brightness(1.06);
-        }
-        .pixel-btn:active, .pixel-btn.is-pressed {
-            transform: translateY(4px);
-            box-shadow:
-                inset 0 2px 0 rgba(255, 255, 255, 0.3),
-                inset 0 -2px 0 rgba(0, 0, 0, 0.25),
-                0 0px 0 var(--border-ink);
-        }
-        .pixel-btn.is-selected {
-            outline: 3px solid #FFFFFF;
-            outline-offset: 1px;
-            filter: brightness(1.08);
-        }
+    /* 電視螢幕外框 */
+    .tv-screen-frame {
+      background: var(--screen-bg);
+      border: 4px solid #000;
+      border-radius: 4px;
+      box-shadow: inset 0 0 0 2px #2c2848;
+      position: relative;
+      height: 205px;
+      overflow: hidden;
+      cursor: pointer;
+    }
 
-        /* 螢幕內鮮紅立體狀態膠囊 */
-        .live-badge {
-            background: linear-gradient(180deg, #FF3B47 0%, #D91E2A 100%);
-            border: 3px solid #3D0A0E;
-            box-shadow:
-                inset 0 2px 0 rgba(255, 255, 255, 0.35),
-                inset 0 -3px 0 rgba(0, 0, 0, 0.3),
-                0 3px 0 rgba(0, 0, 0, 0.55);
-            border-radius: 6px;
-        }
-        @keyframes liveBlink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.35; }
-        }
-        .live-dot-blink {
-            animation: liveBlink 1s steps(2) infinite;
-        }
+    .tv-screen-frame:active {
+      transform: scale(0.99);
+    }
 
-        /* 散熱孔 */
-        .vent-slit {
-            width: 4px;
-            height: 16px;
-            background-color: #1C1433;
-            border-radius: 1px;
-            box-shadow: inset 0 1px 0 rgba(0,0,0,0.6), 1px 0 0 rgba(255,255,255,0.08);
-        }
+    #fireworkCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      image-rendering: pixelated;
+    }
 
-        /* 螢幕點擊回饋 */
-        #tv-screen-clickable:active {
-            transform: scale(0.985);
-        }
+    /* 掃描線效果 */
+    .scanlines {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.16),
+        rgba(0, 0, 0, 0.16) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      pointer-events: none;
+      z-index: 4;
+    }
 
-        /* Toast */
-        @keyframes toastPop {
-            0% { transform: translate(-50%, 12px); opacity: 0; }
-            15% { transform: translate(-50%, 0); opacity: 1; }
-            85% { transform: translate(-50%, 0); opacity: 1; }
-            100% { transform: translate(-50%, -8px); opacity: 0; }
-        }
-        .toast-item {
-            animation: toastPop 2s ease forwards;
-        }
-    </style>
+    /* CRT 雜訊閃爍 */
+    .static-overlay {
+      position: absolute;
+      inset: 0;
+      background: repeating-radial-gradient(#fff 0 0.0001%, #000 0 0.0002%) 50% 0/2500px 2500px,
+                  repeating-conic-gradient(#fff 0 0.0001%, #000 0 0.0002%) 60% 60%/2500px 2500px;
+      background-blend-mode: difference;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 10;
+      transition: opacity 0.05s;
+    }
+    .static-overlay.active {
+      opacity: 0.85;
+    }
+
+    /* 關機黑屏 */
+    .power-off-overlay {
+      position: absolute;
+      inset: 0;
+      background: #08070e;
+      z-index: 12;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #444;
+      font-family: 'Silkscreen', monospace;
+      font-size: 14px;
+      letter-spacing: 2px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.15s ease;
+    }
+    .power-off-overlay.off {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* 螢幕內容 HUD */
+    .screen-hud {
+      position: relative;
+      z-index: 5;
+      height: 100%;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .hud-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Silkscreen', monospace;
+      font-size: 15px;
+      color: var(--led-green);
+      text-shadow: 0 0 6px rgba(93, 255, 141, 0.7), 2px 2px 0 #000;
+    }
+
+    .hud-center {
+      margin-top: auto;
+      margin-bottom: 6px;
+    }
+    .city-name {
+      font-size: 32px;
+      font-weight: 700;
+      color: #ffffff;
+      text-shadow: 3px 3px 0 #000;
+      line-height: 1.1;
+      margin: 0 0 4px 0;
+    }
+    .event-name {
+      font-size: 14px;
+      color: #f3e8ff;
+      text-shadow: 2px 2px 0 #000;
+      margin: 0 0 8px 0;
+    }
+
+    .cta-banner {
+      display: inline-block;
+      background: linear-gradient(180deg, #ff3b30 0%, #b91c1c 100%);
+      border: 3px solid #000;
+      box-shadow: inset 2px 2px 0 rgba(255,255,255,0.4), 0 3px 0 #000;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 3px;
+      text-shadow: 1px 1px 0 #000;
+    }
+
+    /* 主/備用線路切換列 */
+    .line-switcher {
+      margin-top: 8px;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .line-btn {
+      font-family: 'DotGothic16', monospace;
+      font-size: 12px;
+      padding: 3px 8px;
+      border: 2px solid #000;
+      border-radius: 3px;
+      background: #2e2256;
+      color: #d8d0f5;
+      cursor: pointer;
+      box-shadow: 0 2px 0 #000;
+    }
+    .line-btn.active {
+      background: #facc15;
+      color: #000;
+      font-weight: 700;
+    }
+
+    /* 電視底部揚聲器與倒數 */
+    .tv-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      padding: 0 2px;
+    }
+    .speaker-grille {
+      display: flex;
+      gap: 4px;
+    }
+    .speaker-slot {
+      width: 3px;
+      height: 12px;
+      background: #1a1236;
+      border-radius: 1px;
+    }
+    .countdown-text {
+      color: #f3f0ff;
+      font-size: 13px;
+      text-shadow: 1px 1px 0 #000;
+      letter-spacing: 0.5px;
+    }
+
+    /* 遙控器頂部紅外線 LED */
+    .led-row {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+    .ir-led {
+      width: 10px;
+      height: 10px;
+      background: #5c1919;
+      border: 2px solid #000;
+      border-radius: 2px;
+      transition: background 0.1s, box-shadow 0.1s;
+    }
+    .ir-led.blink {
+      background: #ff3b30;
+      box-shadow: 0 0 10px #ff3b30;
+    }
+
+    /* 立體像素按鍵通用樣式 */
+    .px-btn {
+      font-family: 'DotGothic16', monospace;
+      font-weight: 700;
+      border: 3px solid #000;
+      border-radius: 5px;
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.06s, box-shadow 0.06s;
+      color: #120d1f;
+      padding: 10px 4px;
+      font-size: 14px;
+      text-align: center;
+    }
+    .px-btn:active {
+      transform: translateY(3px);
+    }
+
+    /* 電源 / 返回 / 靜音 按鈕列 */
+    .top-controls {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .btn-power {
+      background: linear-gradient(180deg, #ff5e57 0%, #e02424 100%);
+      box-shadow: inset 2px 2px 0 rgba(255,255,255,0.45), inset -2px -2px 0 rgba(0,0,0,0.25), 0 4px 0 #000;
+      color: #000;
+      font-size: 18px;
+    }
+    .btn-power:active { box-shadow: inset 2px 2px 0 rgba(255,255,255,0.3), 0 1px 0 #000; }
+
+    .btn-prev {
+      background: linear-gradient(180deg, #f472b6 0%, #c026d3 100%);
+      box-shadow: inset 2px 2px 0 rgba(255,255,255,0.45), inset -2px -2px 0 rgba(0,0,0,0.25), 0 4px 0 #000;
+      color: #000;
+      font-size: 18px;
+    }
+    .btn-prev:active { box-shadow: inset 2px 2px 0 rgba(255,255,255,0.3), 0 1px 0 #000; }
+
+    .btn-sound {
+      background: linear-gradient(180deg, #fbbf24 0%, #ea580c 100%);
+      box-shadow: inset 2px 2px 0 rgba(255,255,255,0.45), inset -2px -2px 0 rgba(0,0,0,0.25), 0 4px 0 #000;
+      color: #000;
+      font-size: 18px;
+    }
+    .btn-sound:active { box-shadow: inset 2px 2px 0 rgba(255,255,255,0.3), 0 1px 0 #000; }
+
+    /* 左右切換頻道大型按鍵 */
+    .ch-nav-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .btn-nav {
+      background: linear-gradient(180deg, #fef08a 0%, #eab308 100%);
+      box-shadow: inset 2px 2px 0 rgba(255,255,255,0.6), inset -2px -2px 0 rgba(0,0,0,0.2), 0 4px 0 #000;
+      font-size: 15px;
+      padding: 11px 6px;
+      letter-spacing: 1px;
+    }
+    .btn-nav:active {
+      box-shadow: inset 2px 2px 0 rgba(255,255,255,0.4), 0 1px 0 #000;
+    }
+
+    .section-label {
+      color: #e9e4ff;
+      font-size: 14px;
+      margin: 0 0 8px 2px;
+      text-shadow: 1px 1px 0 #000;
+    }
+
+    /* 頻道按鈕網格 */
+    .channel-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+    }
+    .ch-btn {
+      font-size: 13px;
+      padding: 11px 2px;
+      line-height: 1.2;
+      box-shadow: inset 2px 2px 0 rgba(255,255,255,0.5), inset -2px -2px 0 rgba(0,0,0,0.2), 0 4px 0 #000;
+    }
+    .ch-btn:active {
+      box-shadow: inset 2px 2px 0 rgba(255,255,255,0.3), 0 1px 0 #000;
+    }
+
+    /* 按鈕顏色 */
+    .c-blue   { background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%); }
+    .c-green  { background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%); }
+    .c-orange { background: linear-gradient(180deg, #fbbf24 0%, #ea580c 100%); }
+    .c-purple { background: linear-gradient(180deg, #e879f9 0%, #c026d3 100%); }
+    .c-cyan   { background: linear-gradient(180deg, #22d3ee 0%, #0891b2 100%); }
+
+    /* 目前選中頻道會變成亮綠發光狀態 */
+    .ch-btn.active {
+      background: linear-gradient(180deg, #86efac 0%, #16a34a 100%) !important;
+      outline: 2px solid #ffffff;
+      outline-offset: -5px;
+    }
+
+    .footer-tip {
+      text-align: center;
+      font-size: 11px;
+      color: #4f4670;
+      margin-top: 2px;
+    }
+  </style>
 </head>
 <body>
 
-    <!-- 手機置中單欄容器 (最大寬度 420px) -->
-    <div class="w-full max-w-[420px] flex flex-col gap-3.5">
-
-        <!-- 頂部標題區 -->
-        <header class="px-1 pt-1">
-            <h1 class="text-[28px] sm:text-[31px] font-black tracking-wide leading-tight text-[#1C1433]" style="text-shadow: 2px 2px 0 rgba(255,255,255,0.6);">
-                2027跨年直播遙控器
-            </h1>
-            <p class="text-[13px] sm:text-[14px] text-[#2A2044] mt-1 leading-snug">
-                11 場晚會，選一台就轉台。點螢幕，前往 YouTube 直播。
-            </p>
-        </header>
-
-        <!-- 上半部：復古電視機螢幕區塊 -->
-        <section class="retro-chassis p-3.5 pb-3">
-            <!-- 電視螢幕 (整個區域可點擊前往 YouTube) -->
-            <div id="tv-screen-clickable" onclick="openCurrentStream()" title="點擊前往 YouTube 直播" class="tv-bezel cursor-pointer transition-transform duration-100 select-none">
-                
-                <!-- 關機純黑底層 -->
-                <div class="crt-off-bg absolute inset-0 bg-[#070510] opacity-0 pointer-events-none z-10 transition-opacity duration-200 flex items-center justify-center">
-                    <span class="text-[11px] font-pixel-en text-white/25 tracking-widest">POWER OFF</span>
-                </div>
-
-                <!-- 螢幕內容層 -->
-                <div class="tv-screen-inner relative aspect-[16/11.2] w-full bg-gradient-to-b from-[#0D0A1E] via-[#130E2C] to-[#1B143D]">
-                    
-                    <!-- HTML5 Canvas 像素煙火動畫 -->
-                    <canvas id="fireworks-canvas" class="absolute inset-0 w-full h-full block z-0"></canvas>
-
-                    <!-- 城市像素剪影建築 -->
-                    <div class="absolute bottom-0 left-0 right-0 h-[34%] pointer-events-none z-[1]">
-                        <svg viewBox="0 0 400 100" preserveAspectRatio="none" class="w-full h-full block">
-                            <!-- 後排建築 -->
-                            <path d="M0,100 L0,62 L24,62 L24,48 L48,48 L48,68 L72,68 L72,38 L92,38 L92,65 L125,65 L125,52 L150,52 L150,74 L185,74 L185,40 L215,40 L215,58 L250,58 L250,35 L278,35 L278,60 L308,60 L308,28 L330,28 L330,54 L362,54 L362,42 L386,42 L386,62 L400,62 L400,100 Z" fill="#0A0716"/>
-                            <!-- 前排剪影 -->
-                            <path d="M0,100 L0,76 L18,76 L18,58 L40,58 L40,78 L62,78 L62,64 L85,64 L85,82 L110,82 L110,70 L140,70 L140,86 L190,86 L190,66 L220,66 L220,80 L260,80 L260,55 L290,55 L290,74 L320,74 L320,46 L346,46 L346,70 L376,70 L376,60 L400,60 L400,100 Z" fill="#05030B"/>
-                            <!-- 窗戶微光點綴 -->
-                            <g fill="#E5C158" opacity="0.55">
-                                <rect x="24" y="66" width="3" height="3"/>
-                                <rect x="30" y="66" width="3" height="3"/>
-                                <rect x="24" y="74" width="3" height="3"/>
-                                <rect x="70" y="70" width="3" height="3"/>
-                                <rect x="200" y="72" width="3" height="3"/>
-                                <rect x="208" y="72" width="3" height="3"/>
-                                <rect x="268" y="62" width="3" height="3"/>
-                                <rect x="276" y="62" width="3" height="3"/>
-                                <rect x="268" y="70" width="3" height="3"/>
-                                <rect x="328" y="54" width="3" height="3"/>
-                                <rect x="336" y="54" width="3" height="3"/>
-                                <rect x="328" y="62" width="3" height="3"/>
-                                <rect x="336" y="62" width="3" height="3"/>
-                                <rect x="382" y="68" width="3" height="3"/>
-                                <rect x="390" y="68" width="3" height="3"/>
-                            </g>
-                        </svg>
-                    </div>
-
-                    <!-- 螢幕資訊疊層 -->
-                    <div class="relative z-[3] w-full h-full flex flex-col justify-between p-3.5 sm:p-4">
-                        <!-- 頂部綠色 LED 列：CH 編號 與 時鐘 -->
-                        <div class="flex items-center justify-between font-pixel-en text-[15px] sm:text-[17px] tracking-wider" style="color: var(--led-green); text-shadow: 0 0 8px rgba(77,248,106,0.65);">
-                            <span id="screen-ch">CH 01</span>
-                            <span id="screen-clock">08:17</span>
-                        </div>
-
-                        <!-- 左下主資訊區 -->
-                        <div class="flex flex-col items-start gap-1.5 mt-auto pb-1">
-                            <h2 id="screen-city" class="text-[36px] sm:text-[42px] font-black text-white leading-none tracking-wide" style="text-shadow: 3px 3px 0 #090612;">
-                                台北
-                            </h2>
-                            <p id="screen-event" class="text-[15px] sm:text-[17px] text-white/95 font-bold tracking-wide" style="text-shadow: 2px 2px 0 #090612;">
-                                臺北最HIGH新年城
-                            </p>
-                            <!-- 鮮紅像素狀態標籤 -->
-                            <div id="screen-badge" class="live-badge mt-1.5 px-3.5 py-1.5 flex items-center gap-2 text-white text-[13px] sm:text-[14px] font-bold tracking-wide">
-                                <span id="screen-badge-dot" class="hidden w-2.5 h-2.5 rounded-sm bg-white live-dot-blink"></span>
-                                <span id="screen-badge-text">12/31 19:00 開播</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- CRT 掃描線 -->
-                    <div class="crt-scanlines absolute inset-0 z-[4]"></div>
-
-                    <!-- 轉台雜訊閃爍層 -->
-                    <div id="static-overlay" class="static-overlay absolute inset-0 z-[5] pointer-events-none opacity-0" style="background: repeating-linear-gradient(0deg, rgba(255,255,255,0.6) 0px, rgba(255,255,255,0.6) 3px, rgba(20,10,40,0.9) 3px, rgba(20,10,40,0.9) 6px);"></div>
-                </div>
-            </div>
-
-            <!-- 電視底部：散熱孔與即時倒數列 -->
-            <div class="mt-3 flex items-center justify-between px-1">
-                <!-- 垂直像素散熱條 -->
-                <div class="flex items-center gap-1.5" aria-hidden="true">
-                    <div class="vent-slit"></div>
-                    <div class="vent-slit"></div>
-                    <div class="vent-slit"></div>
-                    <div class="vent-slit"></div>
-                    <div class="vent-slit"></div>
-                    <div class="vent-slit"></div>
-                    <div class="vent-slit"></div>
-                    <div class="vent-slit"></div>
-                    <div class="vent-slit"></div>
-                </div>
-                <!-- 右側倒數時間文字 -->
-                <div id="tv-countdown" class="text-[13px] sm:text-[14px] text-white font-bold tracking-wide">
-                    計算中...
-                </div>
-            </div>
-        </section>
-
-        <!-- 下半部：實體像素遙控器按鈕面板 -->
-        <section class="retro-chassis p-3.5 pt-2.5 pb-4">
-            <!-- 頂端中央紅色 LED 指示燈 -->
-            <div class="flex justify-center mb-3">
-                <div id="remote-led" class="led-dot"></div>
-            </div>
-
-            <!-- 頂部三顆功能鍵：電源 / 返回 / 音效 -->
-            <div class="grid grid-cols-3 gap-2.5 sm:gap-3 mb-4">
-                <!-- 紅色：電源鍵 -->
-                <button onclick="togglePower()" class="pixel-btn h-11 sm:h-12 text-[#1C1433]" style="background-color: #FF3B30;" title="電源開關">
-                    <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square">
-                        <path d="M12 3v8"/>
-                        <path d="M6.5 6.8A8 8 0 1 0 17.5 6.8"/>
-                    </svg>
-                </button>
-                <!-- 粉紫：返回/上一台鍵 -->
-                <button onclick="goPrevChannel()" class="pixel-btn h-11 sm:h-12 text-[#1C1433]" style="background-color: #E040FB;" title="返回上一台">
-                    <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square">
-                        <path d="M9 14L4 9l5-5"/>
-                        <path d="M4 9h11a5 5 0 0 1 0 10h-2"/>
-                    </svg>
-                </button>
-                <!-- 橘黃：音效鍵 -->
-                <button onclick="toggleSound()" id="btn-sound" class="pixel-btn h-11 sm:h-12 text-[#1C1433]" style="background-color: #FF9500;" title="開關 8-bit 音效">
-                    <svg id="icon-sound-on" viewBox="0 0 24 24" class="w-6 h-6" fill="currentColor">
-                        <path d="M4 9h4l5-4v14l-5-4H4V9zm11.5-2.5l1.5 1.5c1.5 1.5 1.5 6.5 0 8l-1.5 1.5c2.2-2.2 2.2-8.8 0-11zm3-2.5L20 5.5c2.8 2.8 2.8 10.2 0 13L18.5 20c3.6-3.6 3.6-12.4 0-16z"/>
-                    </svg>
-                    <svg id="icon-sound-off" viewBox="0 0 24 24" class="w-6 h-6 hidden" fill="currentColor">
-                        <path d="M4 9h4l5-4v14l-5-4H4V9zm11.5 0.5L18 12l-2.5 2.5 1.4 1.4L19.4 13.4l2.5 2.5 1.4-1.4L20.8 12l2.5-2.5-1.4-1.4-2.5 2.5-2.5-2.5-1.4 1.4z"/>
-                    </svg>
-                </button>
-            </div>
-
-            <!-- 區塊標籤 -->
-            <div class="text-white text-[14px] font-bold tracking-wider mb-2.5 pl-0.5">
-                晚會地點
-            </div>
-
-            <!-- 3 欄式彩色像素頻道按鈕 (11 場) -->
-            <div id="channel-grid" class="grid grid-cols-3 gap-2.5 sm:gap-3">
-                <!-- 由 JS 動態生成 11 顆按鈕 -->
-            </div>
-        </section>
-
-        <!-- 底部極簡「自訂連結」齒輪列 (不破壞復古比例) -->
-        <footer class="flex items-center justify-between px-1 pt-0.5">
-            <span class="text-[11px] text-[#3A2E5C]">
-                鍵盤支援：1-9 轉台 / ← → 切換
-            </span>
-            <button onclick="openCustomUrlModal()" class="flex items-center gap-1 text-[11px] font-bold text-[#2B1F52] hover:text-[#1C1433] bg-white/40 hover:bg-white/65 border-2 border-[#1C1433] rounded px-2 py-0.5 transition-colors">
-                <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <circle cx="12" cy="12" r="3"/>
-                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-                </svg>
-                自訂連結
-            </button>
-        </footer>
+  <div class="app-container">
+    <!-- 標題區 -->
+    <div class="header-area">
+      <h1 class="title">
+        <span class="logo-badge">TV</span>
+        2027跨年直播遙控器
+      </h1>
+      <p class="subtitle">11 場晚會，選一台就轉台。點螢幕，前往 YouTube 直播。</p>
     </div>
 
-    <!-- 自訂 YouTube 直播網址 Modal (無 alert/confirm) -->
-    <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 p-4 backdrop-blur-[2px]">
-        <div class="retro-chassis w-full max-w-[360px] p-4 text-white">
-            <div class="flex items-center justify-between mb-3">
-                <h3 class="text-[16px] font-bold">設定自訂直播網址</h3>
-                <button onclick="closeCustomUrlModal()" class="w-7 h-7 bg-[#FF3B30] border-2 border-[#1C1433] rounded flex items-center justify-center text-[#1C1433] font-black">✕</button>
-            </div>
-            <p class="text-[12px] text-white/85 mb-2">
-                目前頻道：<span id="modal-ch-name" class="text-[#4DF86A] font-bold">CH 01 台北</span>
-            </p>
-            <input
-                type="url"
-                id="modal-url-input"
-                placeholder="貼上真實 YouTube 直播連結 (留空則恢復搜尋)"
-                class="w-full px-3 py-2 rounded border-2 border-[#1C1433] bg-[#0D0A1E] text-white text-[13px] outline-none focus:border-[#4DF86A] mb-3"
-            >
-            <div class="flex gap-2">
-                <button onclick="saveCustomUrl()" class="pixel-btn flex-1 h-10 text-[#1C1433] text-[13px]" style="background-color: #10D24D;">
-                    儲存覆蓋
-                </button>
-                <button onclick="clearCustomUrl()" class="pixel-btn px-3 h-10 text-[#1C1433] text-[13px]" style="background-color: #FFBE1A;">
-                    重置
-                </button>
-            </div>
+    <!-- 復古電視主螢幕 -->
+    <div class="pixel-box">
+      <div class="tv-screen-frame" id="tvScreen" title="點擊前往 YouTube 直播">
+        <canvas id="fireworkCanvas"></canvas>
+        <div class="scanlines"></div>
+        <div class="static-overlay" id="staticOverlay"></div>
+        <div class="power-off-overlay" id="powerOffOverlay">POWER OFF</div>
+
+        <div class="screen-hud" id="screenHud">
+          <div class="hud-top">
+            <span id="hudChannel">CH 01</span>
+            <span id="hudClock">--:--</span>
+          </div>
+          <div class="hud-center">
+            <div class="city-name" id="hudCity">台北</div>
+            <div class="event-name" id="hudEvent">臺北最HIGH新年城</div>
+            <div class="cta-banner" id="hudCta">點螢幕前往直播 ▶</div>
+          </div>
         </div>
+      </div>
+
+      <!-- 主 / 備用線路切換（僅在多線路場次顯示） -->
+      <div class="line-switcher" id="lineSwitcher"></div>
+
+      <div class="tv-footer">
+        <div class="speaker-grille">
+          <div class="speaker-slot"></div><div class="speaker-slot"></div>
+          <div class="speaker-slot"></div><div class="speaker-slot"></div>
+          <div class="speaker-slot"></div><div class="speaker-slot"></div>
+          <div class="speaker-slot"></div><div class="speaker-slot"></div>
+        </div>
+        <div class="countdown-text" id="countdownText">倒數計算中...</div>
+      </div>
     </div>
 
-    <!-- Toast 容器 -->
-    <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col gap-1.5 items-center"></div>
+    <!-- 復古遙控器按鍵面板 -->
+    <div class="pixel-box">
+      <div class="led-row">
+        <div class="ir-led" id="irLed"></div>
+      </div>
 
-    <script>
-        // ============================================================
-        // 1. 11 場 2027 跨年晚會資料 (完全對齊配色與時間)
-        // ============================================================
-        const CHANNELS = [
-            {
-                id: 1, num: '01', city: '台北', event: '臺北最HIGH新年城',
-                startIso: '2026-12-31T19:00:00+08:00', timeLabel: '12/31 19:00',
-                btnColor: '#10D24D', textColor: '#0A2210',
-                fireworks: ['#FF59C7', '#FFD93D', '#38BDF8', '#FFFFFF'],
-                searchQuery: '2027 臺北最HIGH新年城 跨年直播'
-            },
-            {
-                id: 2, num: '02', city: '新北', event: '閃耀新北圈騎跨年',
-                startIso: '2026-12-31T18:00:00+08:00', timeLabel: '12/31 18:00',
-                btnColor: '#1AA7EC', textColor: '#071D2B',
-                fireworks: ['#38BDF8', '#A5F3FC', '#FDE047', '#FFFFFF'],
-                searchQuery: '2027 閃耀新北 跨年 直播'
-            },
-            {
-                id: 3, num: '03', city: '桃園', event: '桃園星際城',
-                startIso: '2026-12-31T19:00:00+08:00', timeLabel: '12/31 19:00',
-                btnColor: '#2AB8FF', textColor: '#062030',
-                fireworks: ['#60A5FA', '#C084FC', '#34D399', '#FFFFFF'],
-                searchQuery: '2027 桃園跨年 星際城 直播'
-            },
-            {
-                id: 4, num: '04', city: '新竹', event: '大新竹跨年晚會',
-                startIso: '2026-12-31T18:30:00+08:00', timeLabel: '12/31 18:30',
-                btnColor: '#2EC4FF', textColor: '#07222E',
-                fireworks: ['#22D3EE', '#F472B6', '#FBBF24', '#FFFFFF'],
-                searchQuery: '2027 大新竹跨年晚會 直播'
-            },
-            {
-                id: 5, num: '05', city: '台中水湳', event: '台中水湳最強跨年',
-                startIso: '2026-12-31T18:00:00+08:00', timeLabel: '12/31 18:00',
-                btnColor: '#FFBE1A', textColor: '#2B1B00',
-                fireworks: ['#FFD93D', '#FF8C1A', '#FF59C7', '#FFFFFF'],
-                searchQuery: '2027 台中最強跨年 水湳 直播'
-            },
-            {
-                id: 6, num: '06', city: '台中麗寶', event: '麗寶樂園跨年晚會',
-                startIso: '2026-12-31T20:00:00+08:00', timeLabel: '12/31 20:00',
-                btnColor: '#FF8C1A', textColor: '#291200',
-                fireworks: ['#FB923C', '#FDE047', '#F43F5E', '#FFFFFF'],
-                searchQuery: '2027 麗寶樂園 跨年晚會 直播'
-            },
-            {
-                id: 7, num: '07', city: '嘉義', event: '全嘉藝起來跨年',
-                startIso: '2026-12-31T18:00:00+08:00', timeLabel: '12/31 18:00',
-                btnColor: '#FFA01A', textColor: '#291600',
-                fireworks: ['#FDBA74', '#FDE047', '#38BDF8', '#FFFFFF'],
-                searchQuery: '2027 全嘉藝起來 跨年晚會 直播'
-            },
-            {
-                id: 8, num: '08', city: '台南', event: '台南好Young跨年',
-                startIso: '2026-12-31T18:30:00+08:00', timeLabel: '12/31 18:30',
-                btnColor: '#E056FD', textColor: '#26062E',
-                fireworks: ['#E879F9', '#FDE047', '#38BDF8', '#FFFFFF'],
-                searchQuery: '2027 台南好Young 跨年 直播'
-            },
-            {
-                id: 9, num: '09', city: '高雄', event: '夢時代跨年晚會',
-                startIso: '2026-12-31T18:55:00+08:00', timeLabel: '12/31 18:55',
-                btnColor: '#C58BFF', textColor: '#1E0B33',
-                fireworks: ['#C084FC', '#F472B6', '#2DD4BF', '#FFFFFF'],
-                searchQuery: '2027 高雄夢時代 跨年晚會 直播'
-            },
-            {
-                id: 10, num: '10', city: '花蓮', event: '太平洋觀光節',
-                startIso: '2026-12-31T19:00:00+08:00', timeLabel: '12/31 19:00',
-                btnColor: '#20E3B2', textColor: '#04261D',
-                fireworks: ['#2DD4BF', '#38BDF8', '#FDE047', '#FFFFFF'],
-                searchQuery: '2027 花蓮太平洋觀光節 跨年直播'
-            },
-            {
-                id: 11, num: '11', city: '台東', event: '東漂去旅行跨年',
-                startIso: '2026-12-31T19:00:00+08:00', timeLabel: '12/31 19:00',
-                btnColor: '#FF6B6B', textColor: '#2E0707',
-                fireworks: ['#FF6B6B', '#FFD93D', '#C084FC', '#FFFFFF'],
-                searchQuery: '2027 台東跨年 東漂去旅行 直播'
-            }
-        ];
+      <!-- 電源 / 上一個頻道 / 靜音 -->
+      <div class="top-controls">
+        <button class="px-btn btn-power" id="btnPower" title="電源開關">⏻</button>
+        <button class="px-btn btn-prev" id="btnLast" title="回到上一個觀看頻道">↩</button>
+        <button class="px-btn btn-sound" id="btnSound" title="音效開關">🔊</button>
+      </div>
 
-        // ============================================================
-        // 2. 狀態管理
-        // ============================================================
-        const STORAGE_CUSTOM_LINKS = 'retro_nye2027_links';
-        let currentIdx = 0; // 0..10
-        let prevIdx = 0;
-        let isPowerOn = true;
-        let isSoundOn = true;
-        let customLinks = JSON.parse(localStorage.getItem(STORAGE_CUSTOM_LINKS) || '{}');
-        let audioCtx = null;
+      <!-- 左右切換頻道按鍵 -->
+      <div class="ch-nav-row">
+        <button class="px-btn btn-nav" id="btnChPrev">◀ 上一台</button>
+        <button class="px-btn btn-nav" id="btnChNext">下一台 ▶</button>
+      </div>
 
-        // ============================================================
-        // 3. Web Audio API 8-bit 復古音效
-        // ============================================================
-        function getAudioCtx() {
-            if (!audioCtx) {
-                const AudioContext = window.AudioContext || window.webkitAudioContext;
-                if (AudioContext) audioCtx = new AudioContext();
-            }
-            if (audioCtx && audioCtx.state === 'suspended') {
-                audioCtx.resume();
-            }
-            return audioCtx;
-        }
+      <div class="section-label">晚會地點</div>
+      <div class="channel-grid" id="channelGrid"></div>
+    </div>
 
-        function playBeep(freq = 660, duration = 0.06, type = 'square', vol = 0.08) {
-            if (!isSoundOn) return;
-            const ctx = getAudioCtx();
-            if (!ctx) return;
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.type = type;
-            osc.frequency.setValueAtTime(freq, ctx.currentTime);
-            gain.gain.setValueAtTime(vol, ctx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start();
-            osc.stop(ctx.currentTime + duration);
-        }
+    <div class="footer-tip">提示：點擊「分享 → 加入主畫面」可全螢幕當作 App 使用</div>
+  </div>
 
-        function playPowerSound(on) {
-            if (!isSoundOn) return;
-            const ctx = getAudioCtx();
-            if (!ctx) return;
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.type = 'sawtooth';
-            osc.frequency.setValueAtTime(on ? 180 : 620, ctx.currentTime);
-            osc.frequency.exponentialRampToValueAtTime(on ? 880 : 90, ctx.currentTime + 0.16);
-            gain.gain.setValueAtTime(0.07, ctx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.17);
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start();
-            osc.stop(ctx.currentTime + 0.17);
-        }
+  <script>
+    const CHANNELS = [
+      {
+        id: 1, city: "台北", event: "臺北最HIGH新年城", start: "12/31 19:00 開播", color: "c-blue",
+        fwColors: ["#ff4da6", "#ffd93d", "#4deeea"],
+        links: [
+          { label: "主直播", url: "https://www.youtube.com/watch?v=u50KS2eRr2M" },
+          { label: "備用線路", url: "https://www.youtube.com/watch?v=ZEMGY882CTY" }
+        ]
+      },
+      {
+        id: 2, city: "新北", event: "1314 跨河煙火", start: "12/31 19:00 開播", color: "c-blue",
+        fwColors: ["#38bdf8", "#f472b6", "#fef08a"],
+        links: [
+          { label: "主直播", url: "https://www.youtube.com/watch?v=EdRvKEBQhHg" },
+          { label: "官方頻道", url: "https://www.youtube.com/@ntpcculture" }
+        ]
+      },
+      {
+        id: 3, city: "桃園", event: "SMART ON 啟航未來", start: "12/31 19:00 開播", color: "c-blue",
+        fwColors: ["#22d3ee", "#a78bfa", "#ffffff"],
+        links: [
+          { label: "主直播", url: "https://www.youtube.com/watch?v=zPhqwstPvJU" }
+        ]
+      },
+      {
+        id: 4, city: "新竹", event: "大新竹跨年晚會", start: "12/31 19:00 開播", color: "c-blue",
+        fwColors: ["#34d399", "#60a5fa", "#fde047"],
+        links: [
+          { label: "主直播", url: "https://www.youtube.com/watch?v=0ha4RoP9cfY" }
+        ]
+      },
+      {
+        id: 5, city: "台中水湳", event: "台中最強跨年夜", start: "12/31 18:00 開播", color: "c-orange",
+        fwColors: ["#fb923c", "#fde047", "#f43f5e"],
+        links: [
+          { label: "主直播", url: "https://www.youtube.com/watch?v=ARreFcj_WFk" }
+        ]
+      },
+      {
+        id: 6, city: "台中麗寶", event: "包你發麗寶跨年演唱會", start: "12/31 20:00 開播", color: "c-orange",
+        fwColors: ["#fbbf24", "#c084fc", "#ffffff"],
+        links: [
+          { label: "主直播", url: "https://www.youtube.com/watch?v=R8mwSzwsb8M" },
+          { label: "備用頻道", url: "https://www.youtube.com/@setn" }
+        ]
+      },
+      {
+        id: 7, city: "嘉義", event: "嘉義市跨年晚會", start: "12/31 18:30 開播", color: "c-orange",
+        fwColors: ["#f97316", "#facc15", "#fb7185"],
+        links: [
+          { label: "主直播", url: "https://www.youtube.com/watch?v=K40ILwr9-yk" }
+        ]
+      },
+      {
+        id: 8, city: "台南", event: "台南好YOUNG", start: "12/31 18:00 開播", color: "c-purple",
+        fwColors: ["#e879f9", "#f472b6", "#38bdf8"],
+        links: [
+          { label: "主直播", url: "https://www.youtube.com/watch?v=sKKEEsO1cRU" }
+        ]
+      },
+      {
+        id: 9, city: "高雄", event: "雄嗨趴", start: "12/31 18:55 開播", color: "c-purple",
+        fwColors: ["#d946ef", "#22d3ee", "#fde047"],
+        links: [
+          { label: "主直播", url: "https://www.youtube.com/watch?v=QpAJGpK2OU0" }
+        ]
+      },
+      {
+        id: 10, city: "花蓮", event: "太平洋觀光節", start: "12/31 19:00 開播", color: "c-cyan",
+        fwColors: ["#2dd4bf", "#38bdf8", "#facc15"],
+        links: [
+          { label: "主直播", url: "https://www.youtube.com/live/nKZtpu-kq9U" }
+        ]
+      },
+      {
+        id: 11, city: "台東", event: "東漂去旅行", start: "12/31 18:00 開播", color: "c-cyan",
+        fwColors: ["#4ade80", "#facc15", "#38bdf8"],
+        links: [
+          { label: "搜尋直播間", url: "https://www.youtube.com/results?search_query=%E8%87%BA%E6%9D%B1%E7%B8%A3%E6%94%BF%E5%BA%9C+2027%E6%9D%B1%E6%BC%82%E5%8E%BB%E6%97%85%E8%A1%8C" }
+        ]
+      }
+    ];
 
-        function flashLed() {
-            const led = document.getElementById('remote-led');
-            led.classList.add('on');
-            clearTimeout(led._timer);
-            led._timer = setTimeout(() => led.classList.remove('on'), 180);
-        }
+    let currentIdx = 0;
+    let lastIdx = 0;
+    let currentLineIdx = 0;
+    let isPoweredOn = true;
+    let soundEnabled = true;
 
-        function showToast(msg) {
-            const box = document.getElementById('toast-box');
-            const el = document.createElement('div');
-            el.className = 'toast-item px-3.5 py-1.5 rounded border-2 border-[#1C1433] bg-[#1C1433] text-white text-[12px] font-bold shadow-lg';
-            el.textContent = msg;
-            box.appendChild(el);
-            setTimeout(() => el.remove(), 2000);
-        }
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    function playBeep(freq = 520, duration = 0.06, type = 'square') {
+      if (!soundEnabled) return;
+      try {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
 
-        // ============================================================
-        // 4. 渲染 11 顆彩色像素按鈕
-        // ============================================================
-        function renderButtons() {
-            const grid = document.getElementById('channel-grid');
-            grid.innerHTML = CHANNELS.map((ch, idx) => {
-                const isSelected = idx === currentIdx;
-                return `
-                    <button
-                        onclick="selectChannel(${idx})"
-                        id="ch-btn-${idx}"
-                        class="pixel-btn h-11 sm:h-[46px] px-1 text-[13px] sm:text-[14px] tracking-tight whitespace-nowrap ${isSelected ? 'is-selected' : ''}"
-                        style="background-color: ${ch.btnColor}; color: ${ch.textColor};"
-                    >
-                        <span>${ch.id} ${ch.city}</span>
-                    </button>
-                `;
-            }).join('');
-        }
+    const irLed = document.getElementById('irLed');
+    function blinkLed() {
+      irLed.classList.add('blink');
+      setTimeout(() => irLed.classList.remove('blink'), 150);
+    }
 
-        // ============================================================
-        // 5. 更新螢幕與倒數時間
-        // ============================================================
-        function updateScreen() {
-            const ch = CHANNELS[currentIdx];
-            document.getElementById('screen-ch').textContent = `CH ${ch.num}`;
-            document.getElementById('screen-city').textContent = ch.city;
-            document.getElementById('screen-event').textContent = ch.event;
-            updateClockAndCountdown();
-        }
+    const staticOverlay = document.getElementById('staticOverlay');
+    function triggerStatic() {
+      staticOverlay.classList.add('active');
+      setTimeout(() => staticOverlay.classList.remove('active'), 110);
+    }
 
-        function updateClockAndCountdown() {
-            const now = new Date();
-            const hh = String(now.getHours()).padStart(2, '0');
-            const mm = String(now.getMinutes()).padStart(2, '0');
-            document.getElementById('screen-clock').textContent = `${hh}:${mm}`;
+    const channelGrid = document.getElementById('channelGrid');
+    const lineSwitcher = document.getElementById('lineSwitcher');
+    const hudChannel = document.getElementById('hudChannel');
+    const hudCity = document.getElementById('hudCity');
+    const hudEvent = document.getElementById('hudEvent');
+    const hudCta = document.getElementById('hudCta');
 
-            const ch = CHANNELS[currentIdx];
-            const startMs = new Date(ch.startIso).getTime();
-            const newYearMs = new Date('2027-01-01T00:00:00+08:00').getTime();
-            const nowMs = now.getTime();
+    function renderButtons() {
+      channelGrid.innerHTML = '';
+      CHANNELS.forEach((ch, idx) => {
+        const btn = document.createElement('button');
+        btn.className = `px-btn ch-btn ${ch.color} ${idx === currentIdx ? 'active' : ''}`;
+        btn.textContent = `${ch.id} ${ch.city}`;
+        btn.onclick = () => switchChannel(idx);
+        channelGrid.appendChild(btn);
+      });
+    }
 
-            const badgeDot = document.getElementById('screen-badge-dot');
-            const badgeText = document.getElementById('screen-badge-text');
-            const cdEl = document.getElementById('tv-countdown');
-
-            if (nowMs < startMs) {
-                // 尚未開播
-                badgeDot.classList.add('hidden');
-                badgeText.textContent = `${ch.timeLabel} 開播`;
-
-                const diffMin = Math.max(0, Math.ceil((startMs - nowMs) / 60000));
-                const h = Math.floor(diffMin / 60);
-                const m = diffMin % 60;
-                cdEl.textContent = h > 0 ? `${h} 小時 ${m} 分後開播` : `${m} 分鐘後開播`;
-            } else if (nowMs < newYearMs) {
-                // 已開播，倒數 2027 跨年
-                badgeDot.classList.remove('hidden');
-                badgeText.textContent = 'LIVE 直播中';
-
-                const diffSec = Math.floor((newYearMs - nowMs) / 1000);
-                const h = Math.floor(diffSec / 3600);
-                const m = Math.floor((diffSec % 3600) / 60);
-                const s = diffSec % 60;
-                cdEl.textContent = `距 2027 剩 ${h}時${String(m).padStart(2,'0')}分${String(s).padStart(2,'0')}秒`;
-            } else {
-                // 2027 已到來
-                badgeDot.classList.remove('hidden');
-                badgeText.textContent = 'LIVE 2027 新年快樂';
-                cdEl.textContent = '🎉 2027 新年快樂！';
-            }
-        }
-
-        // ============================================================
-        // 6. 遙控器操作函式
-        // ============================================================
-        function triggerStatic() {
-            const ov = document.getElementById('static-overlay');
-            ov.classList.remove('active');
-            void ov.offsetWidth;
-            ov.classList.add('active');
-        }
-
-        function selectChannel(idx) {
-            if (!isPowerOn) {
-                // 若關機狀態按台，自動開機
-                togglePower(true);
-            }
-            if (idx !== currentIdx) {
-                prevIdx = currentIdx;
-                currentIdx = idx;
-            }
-            flashLed();
-            playBeep(520 + idx * 45, 0.065, 'square', 0.07);
-            triggerStatic();
-            renderButtons();
-            updateScreen();
-            spawnBurst();
-            spawnBurst();
-        }
-
-        function goPrevChannel() {
-            flashLed();
-            selectChannel(prevIdx);
-        }
-
-        function togglePower(forceState) {
-            flashLed();
-            isPowerOn = typeof forceState === 'boolean' ? forceState : !isPowerOn;
-            playPowerSound(isPowerOn);
-            const tv = document.getElementById('tv-screen-clickable');
-            if (isPowerOn) {
-                tv.classList.remove('tv-off');
-                showToast('電視已開機');
-            } else {
-                tv.classList.add('tv-off');
-                showToast('電視已關機');
-            }
-        }
-
-        function toggleSound() {
-            flashLed();
-            isSoundOn = !isSoundOn;
-            document.getElementById('icon-sound-on').classList.toggle('hidden', !isSoundOn);
-            document.getElementById('icon-sound-off').classList.toggle('hidden', isSoundOn);
-            if (isSoundOn) playBeep(880, 0.07, 'square', 0.07);
-            showToast(isSoundOn ? '音效：開啟' : '音效：靜音');
-        }
-
-        function openCurrentStream() {
-            if (!isPowerOn) {
-                togglePower(true);
-                return;
-            }
-            flashLed();
-            playBeep(980, 0.08, 'square', 0.07);
-            const ch = CHANNELS[currentIdx];
-            const url = customLinks[ch.id]
-                ? customLinks[ch.id]
-                : `https://www.youtube.com/results?search_query=${encodeURIComponent(ch.searchQuery)}`;
-            window.open(url, '_blank', 'noopener,noreferrer');
-        }
-
-        // ============================================================
-        // 7. 自訂連結 Modal
-        // ============================================================
-        function openCustomUrlModal() {
-            const ch = CHANNELS[currentIdx];
-            document.getElementById('modal-ch-name').textContent = `CH ${ch.num} ${ch.city}`;
-            document.getElementById('modal-url-input').value = customLinks[ch.id] || '';
-            const modal = document.getElementById('custom-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeCustomUrlModal() {
-            const modal = document.getElementById('custom-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function saveCustomUrl() {
-            const ch = CHANNELS[currentIdx];
-            const val = document.getElementById('modal-url-input').value.trim();
-            if (val) {
-                customLinks[ch.id] = val;
-                showToast(`已儲存 CH ${ch.num} ${ch.city} 連結`);
-            } else {
-                delete customLinks[ch.id];
-                showToast(`已恢復 CH ${ch.num} 預設搜尋`);
-            }
-            localStorage.setItem(STORAGE_CUSTOM_LINKS, JSON.stringify(customLinks));
-            closeCustomUrlModal();
-        }
-
-        function clearCustomUrl() {
-            const ch = CHANNELS[currentIdx];
-            delete customLinks[ch.id];
-            localStorage.setItem(STORAGE_CUSTOM_LINKS, JSON.stringify(customLinks));
-            document.getElementById('modal-url-input').value = '';
-            showToast(`已清除 CH ${ch.num} 自訂連結`);
-        }
-
-        // ============================================================
-        // 8. HTML5 Canvas 像素煙火動畫
-        // ============================================================
-        const canvas = document.getElementById('fireworks-canvas');
-        const ctx = canvas.getContext('2d');
-        let particles = [];
-        let stars = [];
-
-        function resizeCanvas() {
-            const rect = canvas.parentElement.getBoundingClientRect();
-            canvas.width = Math.max(200, Math.floor(rect.width));
-            canvas.height = Math.max(140, Math.floor(rect.height));
-            // 重新產生背景像素星星
-            stars = [];
-            for (let i = 0; i < 24; i++) {
-                stars.push({
-                    x: Math.floor(Math.random() * canvas.width / 3) * 3,
-                    y: Math.floor(Math.random() * (canvas.height * 0.65) / 3) * 3,
-                    alpha: Math.random() * 0.7 + 0.3
-                });
-            }
-        }
-
-        function spawnBurst() {
-            const ch = CHANNELS[currentIdx];
-            const cx = canvas.width * (0.28 + Math.random() * 0.56);
-            const cy = canvas.height * (0.18 + Math.random() * 0.36);
-            const color = ch.fireworks[Math.floor(Math.random() * ch.fireworks.length)];
-            const count = 22 + Math.floor(Math.random() * 14);
-            const pixelSize = Math.random() > 0.5 ? 4 : 3;
-
-            for (let i = 0; i < count; i++) {
-                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
-                const speed = 0.8 + Math.random() * 2.2;
-                particles.push({
-                    x: cx,
-                    y: cy,
-                    vx: Math.cos(angle) * speed,
-                    vy: Math.sin(angle) * speed,
-                    life: 1,
-                    decay: 0.012 + Math.random() * 0.012,
-                    color,
-                    size: pixelSize
-                });
-            }
-        }
-
-        function animateFireworks() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-            // 繪製背景像素星星
-            for (const s of stars) {
-                ctx.fillStyle = `rgba(255, 255, 255, ${s.alpha})`;
-                ctx.fillRect(s.x, s.y, 2.5, 2.5);
-            }
-
-            // 繪製煙火像素方塊
-            for (let i = particles.length - 1; i >= 0; i--) {
-                const p = particles[i];
-                p.x += p.vx;
-                p.y += p.vy;
-                p.vy += 0.035; // 微弱重力
-                p.vx *= 0.985;
-                p.life -= p.decay;
-
-                if (p.life <= 0) {
-                    particles.splice(i, 1);
-                    continue;
-                }
-
-                ctx.globalAlpha = Math.max(0, p.life);
-                ctx.fillStyle = p.color;
-                // 對齊像素網格
-                const px = Math.round(p.x / 2) * 2;
-                const py = Math.round(p.y / 2) * 2;
-                ctx.fillRect(px, py, p.size, p.size);
-            }
-            ctx.globalAlpha = 1;
-
-            requestAnimationFrame(animateFireworks);
-        }
-
-        // ============================================================
-        // 9. 鍵盤快捷鍵
-        // ============================================================
-        document.addEventListener('keydown', (e) => {
-            if (document.activeElement.tagName === 'INPUT') return;
-            if (e.key === 'ArrowRight') {
-                e.preventDefault();
-                selectChannel((currentIdx + 1) % CHANNELS.length);
-            } else if (e.key === 'ArrowLeft') {
-                e.preventDefault();
-                selectChannel((currentIdx - 1 + CHANNELS.length) % CHANNELS.length);
-            } else if (/^[1-9]$/.test(e.key)) {
-                selectChannel(parseInt(e.key, 10) - 1);
-            } else if (e.key === '0') {
-                selectChannel(9); // 第10台 花蓮
-            } else if (e.key === '-') {
-                selectChannel(10); // 第11台 台東
-            }
-        });
-
-        // ============================================================
-        // 10. 初始化
-        // ============================================================
-        window.addEventListener('resize', resizeCanvas);
-        window.onload = function () {
-            renderButtons();
-            updateScreen();
-            resizeCanvas();
-            spawnBurst();
-            spawnBurst();
-            setInterval(updateClockAndCountdown, 1000);
-            setInterval(() => {
-                if (isPowerOn && particles.length < 140) {
-                    spawnBurst();
-                }
-            }, 950);
-            animateFireworks();
+    function renderLineSwitcher() {
+      const ch = CHANNELS[currentIdx];
+      lineSwitcher.innerHTML = '';
+      if (ch.links.length <= 1) return;
+      ch.links.forEach((link, lIdx) => {
+        const b = document.createElement('button');
+        b.className = `line-btn ${lIdx === currentLineIdx ? 'active' : ''}`;
+        b.textContent = link.label;
+        b.onclick = (e) => {
+          e.stopPropagation();
+          playBeep(660, 0.05);
+          blinkLed();
+          currentLineIdx = lIdx;
+          renderLineSwitcher();
         };
-    </script>
+        lineSwitcher.appendChild(b);
+      });
+    }
+
+    function updateScreen() {
+      const ch = CHANNELS[currentIdx];
+      hudChannel.textContent = `CH ${String(ch.id).padStart(2, '0')}`;
+      hudCity.textContent = ch.city;
+      hudEvent.textContent = ch.event;
+      hudCta.textContent = ch.links[currentLineIdx].label === '搜尋直播間' ? '點螢幕搜尋直播 ▶' : `${ch.start} ▶`;
+      renderButtons();
+      renderLineSwitcher();
+    }
+
+    function switchChannel(newIdx) {
+      if (!isPoweredOn) return;
+      if (newIdx === currentIdx) {
+        playBeep(440, 0.04);
+        blinkLed();
+        return;
+      }
+      lastIdx = currentIdx;
+      currentIdx = (newIdx + CHANNELS.length) % CHANNELS.length;
+      currentLineIdx = 0;
+      playBeep(580, 0.06);
+      blinkLed();
+      triggerStatic();
+      updateScreen();
+    }
+
+    // 綁定控制按鍵
+    document.getElementById('btnPower').onclick = () => {
+      isPoweredOn = !isPoweredOn;
+      document.getElementById('powerOffOverlay').classList.toggle('off', !isPoweredOn);
+      playBeep(isPoweredOn ? 700 : 220, 0.12);
+      blinkLed();
+    };
+
+    document.getElementById('btnLast').onclick = () => {
+      switchChannel(lastIdx);
+    };
+
+    document.getElementById('btnSound').onclick = (e) => {
+      soundEnabled = !soundEnabled;
+      e.currentTarget.textContent = soundEnabled ? '🔊' : '🔇';
+      blinkLed();
+      if (soundEnabled) playBeep(600, 0.06);
+    };
+
+    document.getElementById('btnChPrev').onclick = () => switchChannel(currentIdx - 1);
+    document.getElementById('btnChNext').onclick = () => switchChannel(currentIdx + 1);
+
+    document.getElementById('tvScreen').onclick = () => {
+      if (!isPoweredOn) return;
+      playBeep(880, 0.08);
+      blinkLed();
+      const targetUrl = CHANNELS[currentIdx].links[currentLineIdx].url;
+      window.open(targetUrl, '_blank', 'noopener,noreferrer');
+    };
+
+    // 鍵盤快捷鍵（左右方向鍵轉台）
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') switchChannel(currentIdx - 1);
+      if (e.key === 'ArrowRight') switchChannel(currentIdx + 1);
+    });
+
+    // 即時時鐘與倒數
+    const hudClock = document.getElementById('hudClock');
+    const countdownText = document.getElementById('countdownText');
+    const targetTime = new Date('2027-01-01T00:00:00+08:00').getTime();
+
+    function updateClocks() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      hudClock.textContent = `${hh}:${mm}`;
+
+      const diff = targetTime - now.getTime();
+      if (diff <= 0) {
+        countdownText.textContent = '🎉 2027 新年快樂！';
+      } else {
+        const hrs = Math.floor(diff / 3600000);
+        const mins = Math.floor((diff % 3600000) / 60000);
+        const secs = Math.floor((diff % 60000) / 1000);
+        countdownText.textContent = `倒數 ${hrs} 時 ${String(mins).padStart(2, '0')} 分 ${String(secs).padStart(2, '0')} 秒`;
+      }
+    }
+    setInterval(updateClocks, 1000);
+    updateClocks();
+
+    // 像素煙火動畫
+    const canvas = document.getElementById('fireworkCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = 180;
+      canvas.height = 100;
+    }
+    resizeCanvas();
+
+    function spawnFirework() {
+      const ch = CHANNELS[currentIdx];
+      const cx = 25 + Math.random() * 130;
+      const cy = 18 + Math.random() * 42;
+      const color = ch.fwColors[Math.floor(Math.random() * ch.fwColors.length)];
+      const rays = 10 + Math.floor(Math.random() * 6);
+      for (let i = 0; i < rays; i++) {
+        const angle = (Math.PI * 2 * i) / rays;
+        const speed = 0.7 + Math.random() * 0.9;
+        particles.push({
+          x: cx, y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 28 + Math.random() * 18,
+          maxLife: 46,
+          color
+        });
+      }
+    }
+
+    let frame = 0;
+    function animate() {
+      ctx.fillStyle = '#110f24';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // 城市黑色剪影
+      ctx.fillStyle = '#090714';
+      const buildings = [
+        [0,78,18,22],[18,68,14,32],[32,82,20,18],[52,60,16,40],[68,75,22,25],
+        [90,52,10,48],[100,70,18,30],[118,80,16,20],[134,64,20,36],[154,74,26,26]
+      ];
+      buildings.forEach(([x,y,w,h]) => ctx.fillRect(x,y,w,h));
+
+      // 零星大樓燈光
+      ctx.fillStyle = '#fde047';
+      ctx.fillRect(22, 74, 2, 2);
+      ctx.fillRect(56, 66, 2, 2);
+      ctx.fillRect(94, 60, 2, 2);
+      ctx.fillRect(140, 72, 2, 2);
+
+      if (isPoweredOn && frame % 38 === 0) spawnFirework();
+      frame++;
+
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.025;
+        p.life--;
+        const alpha = Math.max(0, p.life / p.maxLife);
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = p.color;
+        ctx.fillRect(Math.round(p.x), Math.round(p.y), 2, 2);
+      });
+      ctx.globalAlpha = 1;
+      particles = particles.filter(p => p.life > 0);
+
+      requestAnimationFrame(animate);
+    }
+
+    updateScreen();
+    spawnFirework();
+    animate();
+  </script>
 </body>
 </html>
